@@ -1,0 +1,12 @@
+# dsh-token-stats bundle patch layer.
+#
+# `inject` keeps the plugin fiber pending until the services it consumes exist.
+# webServer is required for the API; sessions/sessionPersistence are required
+# for live + historical session folding.
+- insert:
+    - id: token-stats
+      name: dsh-token-stats
+      inject:
+        - webServer
+        - sessions
+        - sessionPersistence

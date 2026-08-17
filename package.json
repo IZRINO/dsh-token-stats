@@ -1,0 +1,60 @@
+{
+  "name": "dsh-token-stats",
+  "version": "0.1.0",
+  "description": "DeepSeek Harness settings-page plugin for token usage statistics: all-session hourly/daily/weekly/monthly aggregation with a dependency-free SVG line chart.",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "check": "node --check lib/index.js && node --check lib/client.js && node --check lib/usage-fold.js && node --check lib/cache-store.js && npm test"
+  },
+  "keywords": [
+    "deepseek",
+    "deepseek-harness",
+    "dsh",
+    "plugin",
+    "token",
+    "usage",
+    "stats",
+    "chart"
+  ],
+  "license": "MIT",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-settings",
+        "@deepseek-ai/dsh-client-locale"
+      ]
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "^4.0.1"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/IZRINO/dsh-token-stats.git"
+  },
+  "homepage": "https://github.com/IZRINO/dsh-token-stats#readme",
+  "bugs": {
+    "url": "https://github.com/IZRINO/dsh-token-stats/issues"
+  }
+}
